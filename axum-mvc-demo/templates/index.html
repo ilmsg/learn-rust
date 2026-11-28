@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page_title }}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #ddd; }
+        form { margin-bottom: 20px; display: flex; gap: 10px; }
+        input[type="text"] { flex: 1; padding: 8px; }
+        button { padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>{{ page_title }}</h1>
+
+    <!-- ฟอร์มเพิ่มข้อมูล ส่งไปที่ Controller -->
+    <form action="/tasks" method="POST">
+        <input type="text" name="title" placeholder="เพิ่มรายการที่ต้องทำ..." required>
+        <button type="submit">เพิ่ม</button>
+    </form>
+
+    <!-- วนลูปแสดงรายการจาก Controller -->
+    <ul>
+        {% for task in tasks %}
+            <li>
+                <strong>#{{ task.id }}</strong> - {{ task.title }}
+                {% if task.completed %} (เสร็จแล้ว) {% endif %}
+            </li>
+        {% else %}
+            <li>ยังไม่มีรายการในขณะนี้</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

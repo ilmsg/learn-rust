@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock title %}
+
+{% block content %}
+<h1>{{ page_title }}</h1>
+
+<form action="/tasks" method="POST">
+    <input type="text" name="title" placeholder="เพิ่มรายการที่ต้องทำ..." required>
+    <button type="submit">เพิ่ม</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        <strong>#{{ task.id }}</strong> - {{ task.title }}
+        {% if task.completed %} (เสร็จแล้ว) {% endif %}
+    </li>
+    {% else %}
+    <li>ยังไม่มีรายการในขณะนี้</li>
+    {% endfor %}
+</ul>
+{% endblock content %}
